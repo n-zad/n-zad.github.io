@@ -5,7 +5,6 @@ export type LabeledLink = {
 
 export type Playlist = {
   title: string;
-  count: string;
   description: string;
   href: string;
 };
@@ -17,10 +16,6 @@ export const profile = {
   phone: {
     display: "(415) 636-7600",
     href: "tel:+14156367600",
-  },
-  discord: {
-    username: "srgmanatee",
-    displayName: "N-Zad",
   },
   description:
     "Nickzad Bayati is an M.S. Artificial Intelligence student at San José State University and a Cal Poly San Luis Obispo computer science graduate. Before grad school, he interned at Intel and Solidigm.",
@@ -66,27 +61,24 @@ export const games = {
 export const playlists: Playlist[] = [
   {
     title: "Main",
-    count: "189 videos",
     description: "Includes twenty one pilots, Unroyal, and Teddy Swims.",
     href: "https://www.youtube.com/playlist?list=PLVPKohYfZAxE",
   },
   {
     title: "Oddballs",
-    count: "56 videos",
     description:
       "Game music, animatics, and songs that sit outside Main, including Warframe, The Crane Wives, and EPIC: The Musical.",
     href: "https://www.youtube.com/playlist?list=PLXQgAPQdjymA",
   },
   {
     title: "Nerdcore",
-    count: "69 videos",
     description: "Game songs, including JT Music and Aviators.",
     href: "https://www.youtube.com/playlist?list=PLJxLcKR6o3xY",
   },
 ];
 
 export const everythingPlaylist: LabeledLink = {
-  label: "All 314 videos",
+  label: "combined playlist",
   href: "https://www.youtube.com/playlist?list=PLWW5G7PHiOr0",
 };
 

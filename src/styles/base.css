@@ -102,7 +102,7 @@ main {
 }
 
 .wordmark {
-  font-size: 1rem;
+  font-size: 1.1rem;
   font-weight: 600;
   letter-spacing: -0.03em;
   text-decoration: none;
@@ -223,10 +223,6 @@ main {
   height: 1.15rem;
 }
 
-.contact-icons {
-  position: relative;
-}
-
 .contact-icons ul {
   display: flex;
   flex-wrap: wrap;
@@ -252,21 +248,6 @@ main {
   background: color-mix(in srgb, var(--on-dark) 18%, transparent);
 }
 
-.copy-status {
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  margin: 0;
-  transform: translateX(-50%);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  white-space: nowrap;
-}
-
-.copy-status:empty {
-  display: none;
-}
-
 @media (max-width: 640px) {
   .hero-intro {
     flex-direction: column-reverse;
@@ -280,11 +261,6 @@ main {
   .contact-icons ul {
     justify-content: flex-start;
     margin-inline-start: -0.65rem;
-  }
-
-  .copy-status {
-    left: 0;
-    transform: none;
   }
 
   .portrait {
@@ -329,7 +305,7 @@ p {
 
 h1 {
   margin: 0.35rem 0 0;
-  font-size: clamp(3.1rem, 9vw, 6.4rem);
+  font-size: clamp(3rem, 6vw, 6rem);
   font-weight: 560;
   letter-spacing: -0.055em;
   line-height: 0.92;
@@ -402,7 +378,6 @@ h1 {
 .project-dialog h2,
 .project-copy h3,
 .more-list h3,
-.playlist-shelf h4,
 .facts h3 {
   margin: 0;
   font-weight: 560;
@@ -552,7 +527,7 @@ h1 {
   padding: 0.5rem 0.75rem;
   border: 1px solid color-mix(in srgb, var(--navy) 45%, var(--mist));
   border-radius: 0.4rem;
-  background: var(--paper);
+  background: #ffffff;
   color: var(--ink);
   font: inherit;
 }
@@ -739,7 +714,8 @@ html:has(.project-dialog[open]) {
 }
 
 .facts h4,
-.games h4 {
+.games h4,
+.playlist-shelf h4 {
   margin: 0;
   font-size: 1rem;
   font-weight: 560;
@@ -766,29 +742,12 @@ html:has(.project-dialog[open]) {
 }
 
 .interest-group .playlist-shelf {
-  margin-top: 1rem;
+  margin-top: 0.75rem;
 }
 
 .playlist-shelf {
   display: grid;
   gap: 1rem;
-}
-
-.playlist-shelf > li {
-  padding: 1rem 0 0.2rem;
-  border-top: 1px solid var(--line);
-}
-
-.playlist-shelf h4 {
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
-}
-
-.playlist-shelf h4 a {
-  text-decoration: none;
-}
-
-.playlist-shelf h4 a:hover {
-  text-decoration: underline;
 }
 
 .playlist-all {
@@ -811,16 +770,6 @@ html:has(.project-dialog[open]) {
   overflow-wrap: anywhere;
   text-decoration-thickness: 1px;
 }
-
-.contact-discord {
-  margin: 1rem 0 0;
-}
-
-.contact-discord strong {
-  font-family: var(--font-mono);
-  font-weight: 500;
-}
-
 @media (min-width: 760px) {
   .featured-list > li {
     grid-template-columns: 4.5rem 1fr;

@@ -150,16 +150,13 @@ const contactLinks = [
                   {playlist.title}
                 </a>
               </h4>
-              <p class="meta">{playlist.count}</p>
               <p>{playlist.description}</p>
             </li>
           ))
         }
       </ul>
       <p class="playlist-all">
-        <a href={everythingPlaylist.href} {...linkAttrs(everythingPlaylist.href)}>
-          {everythingPlaylist.label}
-        </a>
+        All three are also in one <a href={everythingPlaylist.href} {...linkAttrs(everythingPlaylist.href)}>{everythingPlaylist.label}</a>.
       </p>
     </div>
   </section>
@@ -173,9 +170,6 @@ const contactLinks = [
       <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
       <li><a href={profile.phone.href}>{profile.phone.display}</a></li>
     </ul>
-    <p class="contact-discord">
-      Discord: <strong>{profile.discord.username}</strong> (display name {profile.discord.displayName})
-    </p>
     <TextLinks links={contactLinks} />
   </section>
 </Base>
