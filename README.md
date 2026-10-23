@@ -22,6 +22,10 @@ The dev server runs at `http://localhost:4321`.
 | `npm run preview` | Preview the production build |
 | `npm run check` | Type-check the project |
 
+## Editing content
+
+Page copy and the project list live in `src/data/content.json`. The dev server reloads when it changes; production builds bake it into static HTML. Projects go in either `projects.current` or `projects.past`; each list is shown newest first by its optional `timeline` dates. `src/data/content.ts` validates the file, so a typo or bad date fails the dev page and the build with the offending field named.
+
 ## Agent Skills
 
 - `skills/clean-coding.SKILL.md` — implementation standards for readable, modular, self-documenting code.

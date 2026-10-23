@@ -6,7 +6,7 @@ import ProjectSummary from "../components/ProjectSummary.astro";
 import TextLinks from "../components/TextLinks.astro";
 import { currentProjects, pastProjects, projects } from "../data/projects";
 import Base from "../layouts/Base.astro";
-import { everythingPlaylist, games, internships, linkAttrs, playlists, profile } from "../data/site";
+import { about, everythingPlaylist, games, hero, internships, linkAttrs, playlists, profile } from "../data/site";
 
 const current = currentProjects();
 const past = pastProjects();
@@ -37,13 +37,9 @@ const contactLinks = [
         <ContactIcons />
       </div>
     </div>
-    <p class="lede">
-      M.S. student in artificial intelligence at San José State University.
-    </p>
+    <p class="lede">{hero.lede}</p>
     <div class="support">
-      <p>
-        I'm interested in both building applications with AI and understanding how reliably the models behind them behave. My projects range from AI projects and LLM applications to small apps I build for my own use.
-      </p>
+      <p>{hero.support}</p>
     </div>
   </header>
 
@@ -83,22 +79,13 @@ const contactLinks = [
     </div>
     <div class="about-grid">
       <div class="prose">
-        <p>
-          I'm an AI graduate student at San José State University interested in building software and exploring how AI models behave.
-        </p>
-        <p>
-          I earned my bachelor's degree in computer science from Cal Poly San Luis Obispo. Before grad school, I gained software engineering experience through internships at Intel and Solidigm, working on web applications and firmware-release tooling.
-        </p>
-        <p>
-          In my free time, I enjoy gaming, watching YouTube, browsing Reddit, and listening to music. I'm also a fan of action and comedy shows and movies, and I like vibe coding small tools for my own use.
-        </p>
+        {about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
         <TextLinks links={[{ label: "Resume (PDF)", href: profile.links.resume }]} />
       </div>
       <div class="facts">
         <article>
           <h3>Education</h3>
-          <p>M.S. Artificial Intelligence, San José State University, 2025–2027</p>
-          <p>B.S. Computer Science, Cal Poly San Luis Obispo, 2019–2023</p>
+          {about.education.map((degree) => <p>{degree}</p>)}
         </article>
         <article>
           <h3>Internships</h3>
@@ -139,7 +126,7 @@ const contactLinks = [
     <div class="interest-group">
       <h3>Music</h3>
       <p class="section-note">
-        Playlists on YouTube, under <a href={profile.links.youtube} {...linkAttrs(profile.links.youtube)}>SrgManatee</a>.
+        Playlists on YouTube, under <a href={profile.links.youtube} {...linkAttrs(profile.links.youtube)}>{profile.youtubeHandle}</a>.
       </p>
       <ul class="playlist-shelf">
         {
