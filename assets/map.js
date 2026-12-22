@@ -105,10 +105,8 @@
 
   // ---------- The points ----------
   let points = [];
-  const drop = (x, y) => {
-    points.push({ x, y, u: 0, v: 0, trail: [[x, y]], rest: 0 });
-    if (points.length > 9) points.shift();
-  };
+  // No limit on how many: each point comes to rest and fades out on its own, within about a minute.
+  const drop = (x, y) => points.push({ x, y, u: 0, v: 0, trail: [[x, y]], rest: 0 });
   function step(p) {
     let sx = 0, sy = 0; // the slope under the point
     for (const [bx, by, k, r] of bumps) {
