@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | Nickzad Bayati</title>
+  <meta name="description" content="Everything Nick has built: AI projects, small apps, data analysis and a board game.">
+  <meta property="og:title" content="Projects | Nickzad Bayati">
+  <meta property="og:description" content="Everything Nick has built: AI projects, small apps, data analysis and a board game.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <!-- Use the visitor's saved light or dark choice before anything is drawn -->
+  <script>try { if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light"; } catch {}</script>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="menu">
+    <nav class="nav wrap" aria-label="Main">
+      <a class="home" href="index.html">Nickzad Bayati</a>
+      <ul class="pages" aria-label="Pages">
+        <li><a href="projects.html" aria-current="page">Projects</a></li>
+        <li><a href="assets/Nickzad_Bayati_Resume.pdf">Resume</a></li>
+      </ul>
+      <button class="switch" type="button" role="switch" aria-checked="false" aria-label="Light mode" hidden><span class="track"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1 1M17.4 17.4l1 1M5.6 18.4l1-1M17.4 6.6l1-1"/></svg><span class="knob"></span></span></button>
+    </nav>
+  </div>
+  <main id="main" class="wrap">
+    <header class="head"><h1>All projects</h1><p>Course projects, hackathons, and things I made for fun. Newest first.</p></header>
+    <div class="filters" role="group" aria-label="Filter projects" hidden>
+      <button type="button" data-kind="all" aria-pressed="true">Everything</button>
+      <button type="button" data-kind="ai" aria-pressed="false">AI</button>
+      <button type="button" data-kind="apps" aria-pressed="false">Apps</button>
+      <button type="button" data-kind="other" aria-pressed="false">Everything else</button>
+    </div>
+    <ul class="list">
+      <li id="claim-verified-rag" data-kind="ai">
+        <span class="date">Nov – Dec 2026</span>
+        <div><h2>Claim-verified RAG</h2><p>A Q&amp;A assistant that checks each claim in its answer against the sources before showing it.</p></div>
+        <div class="links"><span><a href="projects/claim-verified-rag.html" aria-label="Read more: Claim-verified RAG">Read more</a></span><span><a href="https://github.com/n-zad/claim-verified-rag" aria-label="GitHub: Claim-verified RAG">GitHub</a></span></div>
+      </li>
+      <li id="vision-model" data-kind="ai">
+        <span class="date">Sep – Dec 2026</span>
+        <div><h2>Can a vision model change its mind?</h2><p>Whether vision-language models correct an earlier “no pedestrian” once the pedestrian is in plain view.</p></div>
+        <div class="links"><span><a href="projects/vlm-belief-persistence.html" aria-label="Read more: Can a vision model change its mind?">Read more</a></span><span><a href="https://github.com/n-zad/av-vlm-belief-persistence" aria-label="GitHub: Can a vision model change its mind?">GitHub</a></span></div>
+      </li>
+      <li id="deck-organizer" data-kind="apps">
+        <span class="date">Sep 2026</span>
+        <div><h2>Clash Royale deck organizer</h2><p>Save decks, sort them into folders, and share them by link. It installs like an app and keeps everything on your device.</p></div>
+        <div class="links"><span><a href="https://n-zad.github.io/cr-deck-organizer/" aria-label="Open the app: Clash Royale deck organizer">Open the app</a></span><span><a href="https://github.com/n-zad/cr-deck-organizer" aria-label="GitHub: Clash Royale deck organizer">GitHub</a></span></div>
+      </li>
+      <li id="loot-tracker" data-kind="apps">
+        <span class="date">Jun 2026</span>
+        <div><h2>RotMG loot tracker</h2><p>An offline Windows app for tracking loot in Realm of the Mad God, added to an existing Discord bot project.</p></div>
+        <div class="links"><span><a href="https://github.com/n-zad/rotmgppebot-offline-app" aria-label="GitHub: RotMG loot tracker">GitHub</a></span></div>
+      </li>
+      <li id="customer-research-rag" data-kind="ai">
+        <span class="date">Jun 2026</span>
+        <div><h2>Customer research RAG</h2><p>Ask questions across a set of customer interviews and get answers with citations, matching quotes, or common themes.</p></div>
+        <div class="links"><span><a href="https://github.com/n-zad/customer-research-rag" aria-label="GitHub: Customer research RAG">GitHub</a></span></div>
+      </li>
+      <li id="task-list" data-kind="apps">
+        <span class="date">May 2026</span>
+        <div><h2>Task list app</h2><p>A small full-stack to-do app with React, Express and SQLite, including drag-and-drop ordering and tests.</p></div>
+        <div class="links"><span><a href="https://github.com/n-zad/task-list-app" aria-label="GitHub: Task list app">GitHub</a></span></div>
+      </li>
+      <li id="deepfake" data-kind="ai">
+        <span class="date">Apr – May 2026</span>
+        <div><h2>Deepfake image classification</h2><p>Models that separate real photos from AI-generated ones, and how they coped with an unfamiliar dataset.</p></div>
+        <div class="links"><span><a href="projects/deepfake-classification.html" aria-label="Read more: Deepfake image classification">Read more</a></span><span><a href="https://github.com/adv-11/Deepfake-Classification-DeepLearning" aria-label="GitHub: Deepfake image classification">GitHub</a></span></div>
+      </li>
+      <li id="y-ai" data-kind="ai">
+        <span class="date">Mar – May 2026</span>
+        <div><h2>AI players for the game of Y</h2><p>Players that learn Y, a board game about connecting three sides of a triangle, through search and self-play. Made by a team of four; I worked on the training code and the ratings that rank the players.</p></div>
+        <div class="links"><span><a href="https://github.com/Jasper-256/y-ai" aria-label="GitHub: AI players for the game of Y">GitHub</a></span></div>
+      </li>
+      <li id="reddit-focus" data-kind="ai">
+        <span class="date">Mar 2026</span>
+        <div><h2>Reddit Focus</h2><p>A Firefox extension that highlights or hides Reddit posts based on your interests, using an NVIDIA Nemotron model. Made in about two hours at a hackathon.</p></div>
+        <div class="links"><span><a href="https://github.com/n-zad/reddit-focus" aria-label="GitHub: Reddit Focus">GitHub</a></span></div>
+      </li>
+      <li id="time-series" data-kind="ai">
+        <span class="date">Mar 2026</span>
+        <div><h2>Time series forecasting tasks</h2><p>Four self-checking PyTorch exercises, from simple smoothing to an LSTM that estimates its own uncertainty.</p></div>
+        <div class="links"><span><a href="https://github.com/n-zad/mltasks-pytorch-extensions" aria-label="GitHub: Time series forecasting tasks">GitHub</a></span></div>
+      </li>
+      <li id="snitch-stitch" data-kind="ai">
+        <span class="date">Jan 2026</span>
+        <div><h2>Snitch-Stitch</h2><p>A command-line tool that audits a code repository for security issues, ranks them, and suggests fixes. Our team of four won Best Enterprise Application at the Prompt Driven Development Hackathon.</p></div>
+        <div class="links"><span><a href="https://github.com/adv-11/snitch-stitch" aria-label="GitHub: Snitch-Stitch">GitHub</a></span></div>
+      </li>
+      <li id="board-game-ratings" data-kind="other">
+        <span class="date">Nov – Dec 2025</span>
+        <div><h2>What makes a board game highly rated?</h2><p>A statistical analysis of the top 2,000 games on BoardGameGeek, using PCA and linear regression in R.</p></div>
+        <div class="links"><span><a href="https://n-zad.github.io/board-games-analysis" aria-label="Read the report: What makes a board game highly rated?">Read the report</a></span><span><a href="https://github.com/n-zad/board-games-analysis" aria-label="GitHub: What makes a board game highly rated?">GitHub</a></span></div>
+      </li>
+      <li id="trajectories" data-kind="ai">
+        <span class="date">Oct – Dec 2025</span>
+        <div><h2>Explainable AI for trajectories</h2><p>Extended a framework that explains why a model classified a movement path the way it did, adding timing information and a new way to alter paths.</p></div>
+        <div class="links"><span><a href="https://github.com/n-zad/XAI4Traj" aria-label="GitHub: Explainable AI for trajectories">GitHub</a></span></div>
+      </li>
+      <li id="llm-guardrails" data-kind="ai">
+        <span class="date">Sep – Dec 2025</span>
+        <div><h2>LLM guardrails</h2><p>Safety filters around a language model. I built the one that catches toxic replies.</p></div>
+        <div class="links"><span><a href="projects/llm-guardrails.html" aria-label="Read more: LLM guardrails">Read more</a></span><span><a href="https://github.com/adv-11/ml-guardrails-project" aria-label="GitHub: LLM guardrails">GitHub</a></span></div>
+      </li>
+      <li id="live-streaming" data-kind="apps">
+        <span class="date">Jan – Jun 2023</span>
+        <div><h2>Live streaming for bands</h2><p>An early prototype of a web platform where musicians could stream live audio.</p></div>
+        <div class="links"><span><a href="https://github.com/n-zad/senior-project" aria-label="GitHub: Live streaming for bands">GitHub</a></span></div>
+      </li>
+      <li id="blogging-platform" data-kind="apps">
+        <span class="date">Jan – Jun 2022</span>
+        <div><h2>Blogging platform</h2><p>A full-stack web app built with MongoDB, Express, React and Node.js by a team of four, across two software engineering courses at Cal Poly. I led the backend, and we worked test-first with automated deployment.</p></div>
+        <div class="links"><span><a href="https://github.com/plam-08/mereddium" aria-label="GitHub: Blogging platform">GitHub</a></span></div>
+      </li>
+      <li id="android" data-kind="apps">
+        <span class="date">Jul – Sep 2021</span>
+        <div><h2>Android apps for board game nights</h2><p>A few small Kotlin apps for my own use, for things like rolling dice and deciding who goes first.</p></div>
+        <div class="links"></div>
+      </li>
+      <li id="root" data-kind="other">
+        <span class="date">Oct – Nov 2019</span>
+        <div><h2>Homemade copy of Root (board game)</h2><p>I wanted to play Root, but it was sold out. The publisher offers print-and-play files, so I printed the boards, trained to use Cal Poly’s machine shop, then laser-cut, milled and painted the pieces. In 2021 I made one of the expansions too.</p></div>
+        <div class="links"></div>
+      </li>
+    </ul>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a href="mailto:nickzadbayati@gmail.com">nickzadbayati@gmail.com</a>
+      <a href="https://www.linkedin.com/in/nickzadbayati/">LinkedIn</a>
+      <a href="https://github.com/n-zad">GitHub</a>
+    </div>
+  </footer>
+  <button class="up" type="button" aria-label="Back to top" hidden><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 16V4M4.5 9.5 10 4l5.5 5.5"/></svg></button>
+</body>
+</html>

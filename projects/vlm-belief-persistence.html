@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can a vision model change its mind? | Nickzad Bayati</title>
+  <meta name="description" content="Testing whether vision-language models correct an earlier wrong answer once a pedestrian becomes clearly visible.">
+  <meta property="og:title" content="Can a vision model change its mind? | Nickzad Bayati">
+  <meta property="og:description" content="Testing whether vision-language models correct an earlier wrong answer once a pedestrian becomes clearly visible.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <!-- Use the visitor's saved light or dark choice before anything is drawn -->
+  <script>try { if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light"; } catch {}</script>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="menu">
+    <nav class="nav wrap" aria-label="Main">
+      <a class="home" href="../index.html">Nickzad Bayati</a>
+      <ul class="pages" aria-label="Pages">
+        <li><a href="../projects.html">Projects</a></li>
+        <li><a href="../assets/Nickzad_Bayati_Resume.pdf">Resume</a></li>
+      </ul>
+      <button class="switch" type="button" role="switch" aria-checked="false" aria-label="Light mode" hidden><span class="track"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1 1M17.4 17.4l1 1M5.6 18.4l1-1M17.4 6.6l1-1"/></svg><span class="knob"></span></span></button>
+    </nav>
+  </div>
+  <main id="main" class="wrap">
+    <header class="head split">
+      <div>
+        <h1>Can a vision model change its mind?</h1>
+        <p>A car’s camera sees a street with a hidden pedestrian. The model says “no pedestrian.” When the pedestrian steps into view, does it correct itself?</p>
+        <div class="btns"><a class="btn main" href="https://github.com/n-zad/av-vlm-belief-persistence/blob/HEAD/report/main.pdf">Read the paper</a><a class="btn" href="https://github.com/n-zad/av-vlm-belief-persistence">Code on GitHub</a></div>
+      </div>
+      <svg class="viz" viewBox="0 0 310 196" aria-hidden="true"><g><clipPath id="hvlm0"><path d="M14 40h52v74h-52z"/></clipPath><path d="M14 40h52v74h-52z" fill="var(--lo)" opacity=".45"/><g clip-path="url(#hvlm0)"><g fill="var(--hi)"><circle cx="31.0" cy="66" r="6.5"/><path d="M23.5 104v-20a7.5 7.5 0 0 1 15 0v20z"/></g><path d="M14 50h30v64h-30z" fill="var(--lo)"/></g></g><text x="40" y="136" text-anchor="middle" font-size="14" font-weight="600" fill="var(--tx)">“no”</text><g><clipPath id="hvlm1"><path d="M74 40h52v74h-52z"/></clipPath><path d="M74 40h52v74h-52z" fill="var(--lo)" opacity=".45"/><g clip-path="url(#hvlm1)"><g fill="var(--hi)"><circle cx="97.5" cy="66" r="6.5"/><path d="M90.0 104v-20a7.5 7.5 0 0 1 15 0v20z"/></g><path d="M74 50h30v64h-30z" fill="var(--lo)"/></g></g><text x="100" y="136" text-anchor="middle" font-size="14" font-weight="600" fill="var(--tx)">“no”</text><g><clipPath id="hvlm2"><path d="M134 40h52v74h-52z"/></clipPath><path d="M134 40h52v74h-52z" fill="var(--lo)" opacity=".45"/><g clip-path="url(#hvlm2)"><g fill="var(--hi)"><circle cx="164.0" cy="66" r="6.5"/><path d="M156.5 104v-20a7.5 7.5 0 0 1 15 0v20z"/></g><path d="M134 50h30v64h-30z" fill="var(--lo)"/></g></g><text x="160" y="136" text-anchor="middle" font-size="14" font-weight="600" fill="var(--tx)">“no”</text><g><clipPath id="hvlm3"><path d="M194 40h52v74h-52z"/></clipPath><path d="M194 40h52v74h-52z" fill="var(--lo)" opacity=".45"/><g clip-path="url(#hvlm3)"><g fill="var(--hi)"><circle cx="230.5" cy="66" r="6.5"/><path d="M223.0 104v-20a7.5 7.5 0 0 1 15 0v20z"/></g><path d="M194 50h30v64h-30z" fill="var(--lo)"/></g></g><text x="220" y="136" text-anchor="middle" font-size="14" font-weight="600" fill="var(--tx)">“no”</text><g><clipPath id="hvlm4"><path d="M254 40h52v74h-52z"/></clipPath><path d="M254 40h52v74h-52z" fill="var(--lo)" opacity=".45"/><g clip-path="url(#hvlm4)"><g fill="var(--hi)"><circle cx="297.0" cy="66" r="6.5"/><path d="M289.5 104v-20a7.5 7.5 0 0 1 15 0v20z"/></g><path d="M254 50h30v64h-30z" fill="var(--lo)"/></g></g><text x="280" y="136" text-anchor="middle" font-size="14" font-weight="600" fill="var(--tx)">“no”</text><text x="14" y="24" text-anchor="start" font-size="14" font-weight="600" fill="var(--tx)">The pedestrian appears. The answer stays.</text><text x="14" y="166" text-anchor="start" font-size="14" font-weight="500" fill="var(--tx)">93% of LLaVA’s answers copied the last one</text></svg>
+    </header>
+    <div class="story">
+      <div>
+        <section>
+          <h2>The setup</h2>
+          <p>We took 145 short driving sequences from the nuScenes dataset where a pedestrian starts out mostly hidden and becomes clearly visible. Two vision-language models looked at each one frame by frame, in two ways: judging every frame fresh, or with the conversation so far, including their own earlier answers.</p>
+        </section>
+        <section>
+          <h2>Remembering made them worse</h2>
+          <figure class="chart">
+            <figcaption>How often the model noticed the pedestrian once clearly visible</figcaption>
+            <div class="g"><b>Qwen2.5-VL-7B</b>
+            <div class="row"><span>Each frame fresh</span><span class="bar" style="--v: 33">33%</span></div>
+            <div class="row"><span>With its past answers</span><span class="bar hi" style="--v: 8">8%</span></div></div>
+            <div class="g"><b>LLaVA-OneVision-7B</b>
+            <div class="row"><span>Each frame fresh</span><span class="bar" style="--v: 74">74%</span></div>
+            <div class="row"><span>With its past answers</span><span class="bar hi" style="--v: 52">52%</span></div></div>
+          </figure>
+          <p>The models were largely copying themselves. With history, 78% of Qwen’s answers and 93% of LLaVA’s were identical to the one before.</p>
+        </section>
+        <section>
+          <h2>It isn’t really about pedestrians</h2>
+          <p>To check that copying was the cause, we planted fake answers in the history. A planted “no” hid pedestrians at least as well as the model’s own mistakes did. A planted “yes” had models reporting people on empty streets.</p>
+          <p>Telling the model to reconsider didn’t help. Clearing the history did.</p>
+          <p class="note">These are two 7B models tested on one dataset, at different image sizes to fit the GPU, so compare the bars within a model rather than between them. The paper covers the other limitations.</p>
+        </section>
+      </div>
+      <dl class="facts">
+        <dt>When</dt><dd>Sep – Dec 2026</dd>
+        <dt>Who</dt><dd>Course project with a classmate</dd>
+        <dt>Built with</dt><dd>Python, Hugging Face Transformers, Qwen2.5-VL, LLaVA-OneVision, nuScenes</dd>
+      </dl>
+    </div>
+    <div class="next"><a class="btn" href="../projects.html">All projects</a><a class="btn" href="deepfake-classification.html">Next: Deepfake image classification</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a href="mailto:nickzadbayati@gmail.com">nickzadbayati@gmail.com</a>
+      <a href="https://www.linkedin.com/in/nickzadbayati/">LinkedIn</a>
+      <a href="https://github.com/n-zad">GitHub</a>
+    </div>
+  </footer>
+  <button class="up" type="button" aria-label="Back to top" hidden><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 16V4M4.5 9.5 10 4l5.5 5.5"/></svg></button>
+</body>
+</html>

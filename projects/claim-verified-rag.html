@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claim-verified RAG | Nickzad Bayati</title>
+  <meta name="description" content="A question-answering prototype that verifies each claim in its answer against the cited sources before showing it.">
+  <meta property="og:title" content="Claim-verified RAG | Nickzad Bayati">
+  <meta property="og:description" content="A question-answering prototype that verifies each claim in its answer against the cited sources before showing it.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <!-- Use the visitor's saved light or dark choice before anything is drawn -->
+  <script>try { if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light"; } catch {}</script>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="menu">
+    <nav class="nav wrap" aria-label="Main">
+      <a class="home" href="../index.html">Nickzad Bayati</a>
+      <ul class="pages" aria-label="Pages">
+        <li><a href="../projects.html">Projects</a></li>
+        <li><a href="../assets/Nickzad_Bayati_Resume.pdf">Resume</a></li>
+      </ul>
+      <button class="switch" type="button" role="switch" aria-checked="false" aria-label="Light mode" hidden><span class="track"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1 1M17.4 17.4l1 1M5.6 18.4l1-1M17.4 6.6l1-1"/></svg><span class="knob"></span></span></button>
+    </nav>
+  </div>
+  <main id="main" class="wrap">
+    <header class="head split">
+      <div>
+        <h1><span style="white-space: nowrap">Claim-verified</span> RAG</h1>
+        <p>Chatbots that cite sources can still say things those sources don’t. This one splits its answer into claims, checks each one, and only shows what holds up.</p>
+        <div class="btns"><a class="btn main" href="https://github.com/n-zad/claim-verified-rag">Code on GitHub</a><a class="btn" href="https://github.com/n-zad/claim-verified-rag/blob/HEAD/docs/results.md">Full results</a></div>
+      </div>
+      <svg class="viz" viewBox="0 0 310 196" aria-hidden="true"><circle cx="22" cy="52" r="4.6" fill="var(--hi)"/><circle cx="35" cy="52" r="4.6" fill="var(--lo)"/><circle cx="48" cy="52" r="4.6" fill="var(--hi)"/><circle cx="61" cy="52" r="4.6" fill="var(--lo)"/><circle cx="74" cy="52" r="4.6" fill="var(--hi)"/><circle cx="87" cy="52" r="4.6" fill="var(--hi)"/><circle cx="100" cy="52" r="4.6" fill="var(--lo)"/><circle cx="113" cy="52" r="4.6" fill="var(--hi)"/><circle cx="126" cy="52" r="4.6" fill="var(--lo)"/><circle cx="139" cy="52" r="4.6" fill="var(--hi)"/><circle cx="22" cy="72" r="4.6" fill="var(--lo)"/><circle cx="35" cy="72" r="4.6" fill="var(--lo)"/><circle cx="48" cy="72" r="4.6" fill="var(--hi)"/><circle cx="61" cy="72" r="4.6" fill="var(--lo)"/><circle cx="74" cy="72" r="4.6" fill="var(--hi)"/><circle cx="87" cy="72" r="4.6" fill="var(--lo)"/><circle cx="100" cy="72" r="4.6" fill="var(--hi)"/><circle cx="113" cy="72" r="4.6" fill="var(--hi)"/><circle cx="126" cy="72" r="4.6" fill="var(--lo)"/><circle cx="139" cy="72" r="4.6" fill="var(--hi)"/><circle cx="22" cy="92" r="4.6" fill="var(--lo)"/><circle cx="35" cy="92" r="4.6" fill="var(--hi)"/><circle cx="48" cy="92" r="4.6" fill="var(--lo)"/><circle cx="61" cy="92" r="4.6" fill="var(--lo)"/><circle cx="74" cy="92" r="4.6" fill="var(--hi)"/><circle cx="87" cy="92" r="4.6" fill="var(--lo)"/><circle cx="100" cy="92" r="4.6" fill="var(--hi)"/><circle cx="113" cy="92" r="4.6" fill="var(--lo)"/><circle cx="126" cy="92" r="4.6" fill="var(--hi)"/><circle cx="139" cy="92" r="4.6" fill="var(--lo)"/><circle cx="22" cy="112" r="4.6" fill="var(--lo)"/><circle cx="35" cy="112" r="4.6" fill="var(--hi)"/><circle cx="48" cy="112" r="4.6" fill="var(--lo)"/><circle cx="61" cy="112" r="4.6" fill="var(--hi)"/><circle cx="74" cy="112" r="4.6" fill="var(--lo)"/><circle cx="87" cy="112" r="4.6" fill="var(--hi)"/><circle cx="100" cy="112" r="4.6" fill="var(--hi)"/><circle cx="113" cy="112" r="4.6" fill="var(--lo)"/><circle cx="126" cy="112" r="4.6" fill="var(--hi)"/><circle cx="139" cy="112" r="4.6" fill="var(--lo)"/><circle cx="22" cy="132" r="4.6" fill="var(--hi)"/><circle cx="35" cy="132" r="4.6" fill="var(--lo)"/><circle cx="48" cy="132" r="4.6" fill="var(--lo)"/><circle cx="61" cy="132" r="4.6" fill="var(--hi)"/><circle cx="74" cy="132" r="4.6" fill="var(--lo)"/><circle cx="87" cy="132" r="4.6" fill="var(--hi)"/><circle cx="100" cy="132" r="4.6" fill="var(--lo)"/><circle cx="113" cy="132" r="4.6" fill="var(--hi)"/><circle cx="126" cy="132" r="4.6" fill="var(--lo)"/><circle cx="139" cy="132" r="4.6" fill="var(--lo)"/><circle cx="186" cy="52" r="4.6" fill="var(--lo)"/><circle cx="199" cy="52" r="4.6" fill="var(--lo)"/><circle cx="212" cy="52" r="4.6" fill="var(--lo)"/><circle cx="225" cy="52" r="4.6" fill="var(--lo)"/><circle cx="238" cy="52" r="4.6" fill="var(--lo)"/><circle cx="251" cy="52" r="4.6" fill="var(--hi)"/><circle cx="264" cy="52" r="4.6" fill="var(--lo)"/><circle cx="277" cy="52" r="4.6" fill="var(--lo)"/><circle cx="290" cy="52" r="4.6" fill="var(--lo)"/><circle cx="303" cy="52" r="4.6" fill="var(--lo)"/><circle cx="186" cy="72" r="4.6" fill="var(--lo)"/><circle cx="199" cy="72" r="4.6" fill="var(--lo)"/><circle cx="212" cy="72" r="4.6" fill="var(--lo)"/><circle cx="225" cy="72" r="4.6" fill="var(--lo)"/><circle cx="238" cy="72" r="4.6" fill="var(--lo)"/><circle cx="251" cy="72" r="4.6" fill="var(--lo)"/><circle cx="264" cy="72" r="4.6" fill="var(--lo)"/><circle cx="277" cy="72" r="4.6" fill="var(--hi)"/><circle cx="290" cy="72" r="4.6" fill="var(--lo)"/><circle cx="303" cy="72" r="4.6" fill="var(--lo)"/><circle cx="186" cy="92" r="4.6" fill="var(--lo)"/><circle cx="199" cy="92" r="4.6" fill="var(--lo)"/><circle cx="212" cy="92" r="4.6" fill="var(--lo)"/><circle cx="225" cy="92" r="4.6" fill="var(--lo)"/><circle cx="238" cy="92" r="4.6" fill="var(--lo)"/><circle cx="251" cy="92" r="4.6" fill="var(--lo)"/><circle cx="264" cy="92" r="4.6" fill="var(--lo)"/><circle cx="277" cy="92" r="4.6" fill="var(--lo)"/><circle cx="290" cy="92" r="4.6" fill="var(--lo)"/><circle cx="303" cy="92" r="4.6" fill="var(--lo)"/><circle cx="186" cy="112" r="4.6" fill="var(--lo)"/><circle cx="199" cy="112" r="4.6" fill="var(--lo)"/><circle cx="212" cy="112" r="4.6" fill="var(--lo)"/><circle cx="225" cy="112" r="4.6" fill="var(--lo)"/><circle cx="238" cy="112" r="4.6" fill="var(--lo)"/><circle cx="251" cy="112" r="4.6" fill="var(--lo)"/><circle cx="264" cy="112" r="4.6" fill="var(--hi)"/><circle cx="277" cy="112" r="4.6" fill="var(--lo)"/><circle cx="290" cy="112" r="4.6" fill="var(--lo)"/><circle cx="303" cy="112" r="4.6" fill="var(--lo)"/><circle cx="186" cy="132" r="4.6" fill="var(--lo)"/><circle cx="199" cy="132" r="4.6" fill="var(--lo)"/><circle cx="212" cy="132" r="4.6" fill="var(--lo)"/><circle cx="225" cy="132" r="4.6" fill="var(--lo)"/><circle cx="238" cy="132" r="4.6" fill="var(--lo)"/><circle cx="251" cy="132" r="4.6" fill="var(--lo)"/><circle cx="264" cy="132" r="4.6" fill="var(--lo)"/><circle cx="277" cy="132" r="4.6" fill="var(--lo)"/><circle cx="290" cy="132" r="4.6" fill="var(--lo)"/><circle cx="303" cy="132" r="4.6" fill="var(--lo)"/><text x="17" y="24" text-anchor="start" font-size="17" font-weight="650" fill="var(--tx)">48%</text><text x="181" y="24" text-anchor="start" font-size="17" font-weight="650" fill="var(--tx)">6%</text><text x="17" y="166" text-anchor="start" font-size="14" font-weight="500" fill="var(--tx)">No checking</text><text x="181" y="166" text-anchor="start" font-size="14" font-weight="500" fill="var(--tx)">Two checkers</text><text x="17" y="186" text-anchor="start" font-size="14" font-weight="500" fill="var(--tx)">Answers with an unsupported claim</text></svg>
+    </header>
+    <div class="story">
+      <div>
+        <section>
+          <h2>How it works</h2>
+          <p>Retrieval-augmented generation (RAG) means finding relevant passages first, then asking a language model to answer from them. My prototype answers questions about San Jose State’s MS in AI program using 54 official pages and PDFs.</p>
+          <p>The model has to write its answer as short claims, each with a citation. A checker then compares every claim with the passages it cites. I tried two kinds:</p>
+          <ul>
+            <li><strong>A small language inference model</strong> that decides whether the passage entails the claim, contradicts it, or neither. It’s fast and runs locally, but it can reject correct paraphrases.</li>
+            <li><strong>An LLM judge</strong> that returns a similar verdict with a reason. It copes with paraphrasing, but needs a capable model.</li>
+          </ul>
+          <p>If nothing survives the check, the assistant says so and points to the official pages it found.</p>
+        </section>
+        <section>
+          <h2>Checking helped the weaker model most</h2>
+          <figure class="chart">
+            <figcaption>Qwen3-8B answers that included an unsupported claim (lower is better)</figcaption>
+            <div class="row"><span>No checking</span><span class="bar" style="--v: 48">48%</span></div>
+            <div class="row"><span>LLM judge</span><span class="bar hi" style="--v: 18">18%</span></div>
+            <div class="row"><span>Inference model</span><span class="bar hi" style="--v: 8">8%</span></div>
+            <div class="row"><span>Both must agree</span><span class="bar hi" style="--v: 6">6%</span></div>
+          </figure>
+          <p>Every checker cut unsupported answers from Qwen3-8B by a clear margin. Choosing a stronger answer model mattered even more: Gemini 3.5 Flash-Lite showed no unsupported claims on the test questions, even with no checking.</p>
+          <p class="note">26 test questions with four drafts each. That is too few to say whether checking also made answers correct more often.</p>
+        </section>
+        <section>
+          <h2>The demo</h2>
+          <figure class="shot"><img src="../assets/rag-demo.jpg" width="1400" height="1178" loading="lazy" alt="The demo answering a question about MS AI specializations, with its cited source and a table showing how each claim was checked"><figcaption>Under each answer, a table shows how every claim was checked.</figcaption></figure>
+        </section>
+      </div>
+      <dl class="facts">
+        <dt>When</dt><dd>Nov – Dec 2026</dd>
+        <dt>Who</dt><dd>Solo course project</dd>
+        <dt>Built with</dt><dd>Python, Gradio, BGE embeddings with BM25 search, DeBERTa, Qwen3, Gemini</dd>
+      </dl>
+    </div>
+    <div class="next"><a class="btn" href="../projects.html">All projects</a><a class="btn" href="vlm-belief-persistence.html">Next: Can a vision model change its mind?</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a href="mailto:nickzadbayati@gmail.com">nickzadbayati@gmail.com</a>
+      <a href="https://www.linkedin.com/in/nickzadbayati/">LinkedIn</a>
+      <a href="https://github.com/n-zad">GitHub</a>
+    </div>
+  </footer>
+  <button class="up" type="button" aria-label="Back to top" hidden><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 16V4M4.5 9.5 10 4l5.5 5.5"/></svg></button>
+</body>
+</html>

@@ -1,0 +1,299 @@
+/* ---------- Font (self-hosted, SIL Open Font License) ---------- */
+@font-face { font-family: "Schibsted Grotesk"; src: url("fonts/schibsted-grotesk.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+
+/* ---------- Colors: dark is the default, light is behind the switch ---------- */
+:root {
+  --bg: #161617;
+  --panel: #222223;
+  --panel-hover: #2a2a2b;
+  --stripe: #1f1f20;  /* every other row on the All projects page */
+  --tx: #f1f1ed;
+  --mu: #aeaeaa;
+  --hi: #ff7449;      /* accent for shapes and charts */
+  --link: #ff8c66;    /* accent for text */
+  --lo: #4b4b4d;      /* quiet shapes */
+  --tab: #7d7d80;     /* timeline tabs outside of school */
+  --line: #363638;
+  --map-valley: #ff7449; /* the contour map, from low ground to high ground */
+  --map-mid: #59595c;
+  --map-peak: #a9c7dc;
+  --bar: 64px;        /* height of the menu bar */
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #e7e7e4;
+  --panel: #f8f8f6;
+  --panel-hover: #ffffff;
+  --stripe: #efefec;
+  --tx: #1c1c1e;
+  --mu: #5a5a5d;
+  --hi: #e0542f;
+  --link: #a93413;
+  --lo: #cbcbc6;
+  --tab: #8f8f8c;
+  --line: #c6c6c1;
+  --map-valley: #dc4a22;
+  --map-mid: #b4b4af;
+  --map-peak: #3d6078;
+  color-scheme: light;
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--bar) + 8px); }
+body { margin: 0; background: var(--bg); color: var(--tx); font: 17px/1.6 "Schibsted Grotesk", system-ui, "Segoe UI", sans-serif; overflow-x: clip; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; }
+img, svg, canvas { display: block; max-width: 100%; }
+h1, h2, h3 { font-weight: 600; text-wrap: balance; }
+h1 { font-size: clamp(2.4rem, 5.4vw, 4.4rem); line-height: 1.16; letter-spacing: -.04em; text-decoration: underline; text-decoration-color: var(--hi); text-decoration-thickness: .07em; text-underline-offset: .15em; }
+h2 { font-size: clamp(1.8rem, 3.2vw, 2.7rem); line-height: 1.1; letter-spacing: -.03em; }
+h3 { font-size: 1.25rem; line-height: 1.25; letter-spacing: -.015em; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+a:hover { color: var(--link); }
+:focus-visible { outline: 2px solid var(--hi); outline-offset: 4px; border-radius: 4px; }
+.wrap { width: min(1240px, 100% - 48px); margin-inline: auto; }
+.band { padding-block: clamp(52px, 7vw, 100px); }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 16px; top: 12px; z-index: 9; background: var(--panel); padding: 10px 14px; }
+
+/* ---------- Menu bar ----------
+   Left: jumps within the home page (with arrows). Right: other pages, then the light switch. */
+.menu { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--panel) 72%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--line) 80%, transparent); transition: background .25s; }
+.moved .menu { background: color-mix(in srgb, var(--panel) 96%, transparent); }
+.nav { display: flex; align-items: center; gap: 0 26px; min-height: var(--bar); }
+.nav a { text-decoration: none; padding-block: 10px; white-space: nowrap; }
+.nav .home { font-weight: 650; }
+.nav ul { list-style: none; display: flex; gap: 0 22px; }
+.nav li a { display: flex; align-items: center; gap: 5px; }
+.nav .jumps { padding-left: 26px; border-left: 1px solid var(--lo); color: var(--mu); }
+.nav .jumps svg { flex: none; color: var(--hi); transition: transform .2s; }
+.nav .jumps a:hover svg { transform: translateY(3px); }
+.nav .pages { margin-left: auto; font-weight: 600; }
+.nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--hi); }
+
+/* The light switch: moon showing and knob on the right in dark mode, the reverse in light mode */
+.switch { padding: 6px 0; border: 0; background: none; color: var(--tx); cursor: pointer; }
+.switch[hidden] { display: none; }
+.track { position: relative; display: flex; align-items: center; justify-content: space-between; width: 60px; height: 32px; padding: 0 7px; border-radius: 16px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--lo); }
+.knob { position: absolute; top: 4px; right: 4px; width: 24px; height: 24px; border-radius: 50%; background: var(--hi); transition: transform .35s cubic-bezier(.3, 1.3, .5, 1); }
+[data-theme="light"] .knob { transform: translateX(-28px); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .4s; }
+
+/* Back to top */
+.up { position: fixed; right: 24px; bottom: 24px; z-index: 5; width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid var(--lo); border-radius: 50%; background: var(--panel); color: var(--tx); cursor: pointer; opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .2s, transform .2s, visibility .2s, background .2s; }
+.far .up { opacity: 1; visibility: visible; transform: none; }
+.up:hover { background: var(--hi); color: #161617; }
+
+/* ---------- Buttons ---------- */
+.btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; min-height: 46px; padding: 8px 20px; border-radius: 8px; background: var(--panel); font-weight: 600; text-decoration: none; transition: background .2s; }
+.btn:hover { background: var(--panel-hover); }
+.btn.main { background: var(--tx); color: var(--bg); }
+.btn.main:hover { background: var(--link); }
+
+/* ---------- Home: opening ---------- */
+.hero { position: relative; min-height: 100svh; margin-top: calc(-1px - var(--bar)); padding-top: var(--bar); display: flex; overflow: clip; }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Cropped to fit, never squeezed. The mask quiets the map behind the text. */
+#map { object-fit: cover; object-position: 78% 40%; -webkit-mask-image: linear-gradient(172deg, #000 30%, rgb(0 0 0 / .3) 86%); mask-image: linear-gradient(172deg, #000 30%, rgb(0 0 0 / .3) 86%); }
+#points { cursor: crosshair; }
+/* The text can be selected; the empty space around it still lets clicks through to the map. */
+.open { position: relative; pointer-events: none; display: flex; align-items: flex-end; justify-content: space-between; gap: 32px 64px; padding-block: 48px 8vh; }
+.open h1, .open p, .blurb { pointer-events: auto; width: fit-content; }
+.open h1 { font-size: clamp(2.9rem, 7vw, 6rem); line-height: 1.1; letter-spacing: -.045em; text-decoration-thickness: .06em; text-underline-offset: .13em; }
+.say p { font-size: clamp(1.15rem, 1.7vw, 1.4rem); line-height: 1.5; max-width: 32em; margin-top: 28px; text-wrap: pretty; }
+.blurb { flex: 0 0 272px; padding: 16px 18px; border-radius: 8px; background: color-mix(in srgb, var(--panel) 88%, transparent); border: 1px solid var(--line); font-size: .95rem; line-height: 1.45; }
+.blurb p { color: var(--mu); }
+.blurb b { display: block; font-weight: 650; }
+.open .key { width: 100%; display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; margin-top: 12px; }
+.key i { display: block; height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--map-valley), var(--map-mid), var(--map-peak)); }
+
+/* ---------- Home: project panels ----------
+   Two columns when there is room. Each panel puts its graphic beside the text when the panel
+   is wide enough, and below it when not. */
+.panels { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 32px 0 26px; }
+.panels li { container-type: inline-size; }
+.panels a { display: flex; flex-direction: column; gap: 14px; height: 100%; padding: 24px; background: var(--panel); border-radius: 8px; text-decoration: none; color: inherit; transition: background .25s; }
+.panels a:hover { background: var(--panel-hover); }
+.panels .words { display: flex; flex-direction: column; flex: 1; }
+.panels h3 { font-size: 1.45rem; line-height: 1.15; letter-spacing: -.025em; }
+.panels a:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--hi); }
+.panels p { text-wrap: pretty; color: var(--mu); margin: 8px 0 12px; font-size: 1rem; line-height: 1.5; }
+.panels .when { margin-top: auto; font-size: .95rem; }
+.panels .viz { width: 100%; max-width: 320px; margin-left: -14px; }
+@container (min-width: 500px) {
+  .panels a { display: grid; grid-template-columns: 1fr min(57%, 316px); gap: 20px; align-items: stretch; }
+  .panels .viz { align-self: center; max-width: none; margin: 0; }
+}
+
+/* ---------- Home: timeline ----------
+   One block per year, newest first, each as tall as its entries need. School (class="school") has
+   orange tabs on the left and everything else has gray tabs on the right. On wide screens the two
+   sides share rows around a center line; below that they take turns down the page.
+   Entries are placed in the order they are written, so keep each year newest first. To put one on
+   a particular row of its year on wide screens, add style="grid-row: 4".
+   class="past" is for older years, which are packed more tightly.
+   class="studying" draws the degree bar beside a year on wide screens. style="--before: 1" stops it
+   short of that year's last entry, for a degree that started partway through the year. */
+.time { margin-top: 32px; }
+.time ol { list-style: none; }
+.sides { display: none; }
+.year { --row: 82px; position: relative; }
+.year.past { --row: 66px; }
+.year h3 { color: var(--mu); font-size: 1rem; font-weight: 500; letter-spacing: 0; line-height: 26px; font-variant-numeric: tabular-nums; }
+.year h4 { margin: 0; font-size: 1.12rem; font-weight: 600; line-height: 26px; letter-spacing: -.01em; text-wrap: balance; }
+.year .degree h4 { font-size: 1.35rem; letter-spacing: -.02em; }
+.year li { --gap: calc(var(--row) - 52px); position: relative; min-height: var(--row); padding-bottom: var(--gap); }
+.year li::before { content: ""; position: absolute; top: 2px; bottom: calc(var(--gap) + 2px); width: 8px; border-radius: 4px; background: var(--tab); }
+.year .school::before { background: var(--hi); }
+.year p { display: flex; flex-wrap: wrap; gap: 0 14px; line-height: 26px; }
+.year .date { color: var(--mu); white-space: nowrap; }
+@media (max-width: 799px) {
+  .year h3 { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .year h3::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .year.past { --row: 72px; }
+  .year .school { padding-left: 24px; }
+  .year .school::before { left: 0; }
+  .year li:not(.school) { padding-right: 24px; text-align: right; }
+  .year li:not(.school) p { justify-content: flex-end; }
+  .year li:not(.school)::before { right: 0; }
+  /* School entries in a row share one tab */
+  .year .school:has(+ .school)::before { bottom: -1px; border-radius: 4px 4px 0 0; }
+  .year .school + .school::before { top: 0; border-top-left-radius: 0; border-top-right-radius: 0; }
+  .school:not(.degree) p::before { content: "Course project"; }
+}
+@media (min-width: 800px) {
+  .sides { display: grid; grid-template-columns: 1fr 1fr; gap: 128px; padding-bottom: 22px; color: var(--mu); }
+  .sides span:first-child { text-align: right; }
+  .year { min-height: 44px; }
+  .year h3 { position: absolute; z-index: 1; left: 50%; top: 0; transform: translateX(-50%); padding: 0 6px 2px; background: var(--bg); }
+  .year ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 128px; align-items: start; }
+  .year li { grid-column: 2; }
+  .year li::before { left: -26px; }
+  .year .school { grid-column: 1; text-align: right; }
+  .year .school::before { display: none; } /* the degree bar covers these */
+  .year .school p { justify-content: flex-end; }
+  .year::after { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 0; width: 2px; background: var(--line); }
+  .year.studying::before { content: ""; position: absolute; left: calc(50% - 46px); top: -1px; bottom: calc(var(--before, 0) * var(--row)); width: 8px; background: var(--hi); }
+  /* Round the two ends of each degree's bar */
+  .year:has(.degree)::before { top: 0; border-radius: 4px 4px 0 0; }
+  .year.studying[style]::before, .year.studying:not(:has(+ .studying))::before { border-radius: 0 0 4px 4px; }
+}
+
+/* ---------- Home: about ---------- */
+.about { display: grid; grid-template-columns: 1fr 1.5fr; gap: 32px 64px; }
+.about p { max-width: 62ch; }
+.about p + p { margin-top: 16px; }
+.about .btns { margin-top: 26px; }
+.about img { width: 170px; height: auto; border-radius: 8px; margin-top: 26px; }
+.rule { border-top: 1px solid var(--line); }
+
+/* ---------- Footer ---------- */
+footer { border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 32px; padding-block: 30px 44px; }
+footer a { padding-block: 6px; }
+
+/* ---------- Project pages ---------- */
+.head { padding-block: clamp(28px, 5vw, 72px) clamp(32px, 4vw, 56px); }
+.head p { font-size: clamp(1.15rem, 1.7vw, 1.35rem); line-height: 1.5; max-width: 38em; margin-top: 20px; color: var(--mu); text-wrap: pretty; }
+.head .btns { margin-top: 26px; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 64px; align-items: center; }
+.split .viz { width: 100%; background: var(--panel); border-radius: 8px; padding: clamp(20px, 3vw, 40px); }
+.story { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 40px 72px; align-items: start; padding-block: clamp(20px, 3vw, 40px) clamp(56px, 7vw, 96px); }
+.story section + section { margin-top: 52px; }
+.story h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); }
+.story section p, .story section ul { max-width: 66ch; margin-top: 14px; }
+.story section ul { padding-left: 1.2em; }
+.story li + li { margin-top: 8px; }
+.facts { background: var(--panel); border-radius: 8px; padding: 24px; font-size: 1rem; }
+.facts dt { color: var(--mu); }
+.facts dd { margin-bottom: 16px; }
+.facts dd:last-child { margin-bottom: 0; }
+
+/* Bar charts are plain HTML: set each bar's width with style="--v: 48" (percent) */
+.chart { margin-top: 24px; max-width: 700px; }
+.chart figcaption { font-weight: 650; margin-bottom: 14px; }
+.chart .g { margin-bottom: 18px; }
+.chart .g > b { display: block; margin-bottom: 4px; font-weight: 600; }
+.row { display: grid; grid-template-columns: 190px 1fr; gap: 12px; align-items: center; padding-block: 3px; font-size: 1rem; line-height: 1.3; }
+.bar { display: flex; align-items: center; gap: 10px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.bar::before { content: ""; height: 22px; width: calc(var(--v) * (100% - 58px) / 100); min-width: 3px; background: var(--lo); border-radius: 0 4px 4px 0; }
+.bar.hi::before { background: var(--hi); }
+.note { font-size: .95rem; color: var(--mu); }
+.shot { margin-top: 24px; }
+.shot img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); }
+.shot figcaption { margin-top: 10px; font-size: .95rem; color: var(--mu); }
+.story .chain { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 26px; margin-block: 20px; }
+.story .chain li { position: relative; margin: 0; background: var(--panel); font-weight: 600; padding: 8px 14px; border-radius: 8px; }
+.chain li + li::before { content: ""; position: absolute; right: 100%; top: 50%; width: 26px; height: 2px; margin-top: -1px; background: var(--hi); }
+.next { display: flex; flex-wrap: wrap; gap: 14px 32px; align-items: center; justify-content: space-between; padding-block: 0 56px; }
+
+/* ---------- All projects ---------- */
+.filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+.filters button { min-height: 44px; padding: 6px 18px; border: 0; border-radius: 8px; background: var(--panel); color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+.filters button:hover { background: var(--panel-hover); }
+.filters button[aria-pressed="true"] { background: var(--tx); color: var(--bg); }
+.list { list-style: none; }
+.list { margin-inline: -24px; }
+.list li { display: grid; grid-template-columns: 140px 1fr 190px; gap: 6px 28px; padding: 24px; }
+/* Shade every other row, counting only the rows the filter leaves visible */
+.list li:nth-child(odd of :not([hidden])) { background: var(--stripe); }
+/* The entry a timeline link points to, as in projects.html#root (:not(#_) lets it win over the shading) */
+.list li:target:not([hidden]):not(#_) { background: color-mix(in srgb, var(--hi) 13%, var(--bg)); box-shadow: inset 6px 0 0 var(--hi); scroll-margin-top: 110px; }
+.list li:target h2 { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--hi); text-underline-offset: 5px; }
+.list li[hidden] { display: none; }
+.list h2 { font-size: 1.4rem; letter-spacing: -.02em; }
+.list .date { color: var(--mu); white-space: nowrap; }
+.list p { margin-top: 6px; max-width: 64ch; color: var(--mu); }
+.list .links { display: flex; flex-direction: column; gap: 6px; }
+
+@media (min-width: 1300px) {
+  .list li { border-radius: 8px; }
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 980px) {
+  .story { grid-template-columns: minmax(0, 1fr); }
+  .list li { grid-template-columns: 132px 1fr; }
+  .list .links { grid-column: 2; flex-direction: row; flex-wrap: wrap; gap: 4px 20px; }
+}
+@media (max-width: 860px) {
+  .open { flex-direction: column; align-items: flex-start; justify-content: flex-end; }
+  .blurb { flex: none; max-width: 100%; width: min(340px, 100%); }
+}
+@media (max-width: 779px) {
+  .panels { grid-template-columns: minmax(0, 1fr); }
+  /* Two rows on the home page: other pages on top, jumps and the switch below */
+  .menu { position: relative; }
+  .two, .two + .hero { --bar: 100px; }
+  .two .nav { flex-wrap: wrap; align-content: center; }
+  .two .pages { order: 1; }
+  .two .jumps { order: 2; width: calc(100% - 86px); padding: 0; border: 0; }
+  .two .switch { order: 3; margin-left: auto; }
+  html { scroll-padding-top: 12px; }
+  .about, .split { grid-template-columns: minmax(0, 1fr); }
+  .list li { grid-template-columns: minmax(0, 1fr); }
+  .list .links { grid-column: 1; }
+  .row { grid-template-columns: minmax(0, 1fr); gap: 2px; padding-block: 5px; }
+}
+@media (max-width: 520px) {
+  .wrap { width: calc(100% - 40px); }
+  .list { margin-inline: -20px; }
+  .list li { padding-inline: 20px; }
+  .nav { gap: 0 14px; font-size: 1rem; }
+  .nav ul { gap: 0 14px; }
+  .nav .jumps { font-size: .95rem; }
+  .nav .jumps li a { gap: 3px; }
+  .up { right: 16px; bottom: 16px; }
+}
+@media (max-width: 380px) {
+  .nav, .nav ul { gap: 0 11px; }
+  .nav { font-size: .94rem; }
+  .nav .jumps { font-size: .9rem; }
+  .two .jumps { width: calc(100% - 71px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after, ::view-transition-old(root), ::view-transition-new(root) { transition: none !important; animation: none !important; }
+}
